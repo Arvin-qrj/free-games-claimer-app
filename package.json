@@ -1,0 +1,39 @@
+{
+  "name": "free-games-claimer-app",
+  "version": "1.0.0",
+  "description": "自动领取 Epic / Steam 免费游戏",
+  "main": "main.js",
+  "author": "arvin",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.arvin.freegamesclaimer",
+    "productName": "喜加一助手",
+    "files": [
+      "main.js",
+      "src/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": ["dir"],
+      "category": "public.app-category.utilities"
+    }
+  }
+}

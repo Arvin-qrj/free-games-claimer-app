@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>喜加一助手</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; background: #1e1f24; color: #e8e8ea; padding: 16px; font-size: 14px; }
+    h2 { font-size: 15px; margin: 14px 0 8px; color: #9cc3ff; }
+    .card { background: #292b33; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge { padding: 2px 10px; border-radius: 12px; font-size: 12px; }
+    .ok { background: #1d4d2b; color: #7ee2a0; }
+    .bad { background: #5a2323; color: #ff9a9a; }
+    button { background: #3d6fd8; color: #fff; border: none; border-radius: 6px; padding: 7px 16px; cursor: pointer; font-size: 13px; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    button.secondary { background: #4a4d59; }
+    input[type="time"] { background: #1e1f24; color: #e8e8ea; border: 1px solid #4a4d59; border-radius: 6px; padding: 6px 8px; }
+    textarea { width: 100%; height: 56px; background: #1e1f24; color: #cfd0d4; border: 1px solid #4a4d59; border-radius: 6px; padding: 8px; font-size: 12px; resize: vertical; }
+    .code { font-size: 26px; letter-spacing: 6px; font-weight: 700; color: #ffd479; }
+    #log { height: 180px; overflow-y: auto; background: #16171b; border-radius: 8px; padding: 8px; font-family: Menlo, Consolas, monospace; font-size: 12px; }
+    #log .err { color: #ff8a8a; }
+    #log div { padding: 1px 0; }
+    .muted { color: #9a9ca6; font-size: 12px; }
+    a { color: #7fb0ff; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    td, th { padding: 3px 6px; border-bottom: 1px solid #383a44; text-align: left; }
+    label { display: flex; align-items: center; gap: 6px; }
+  </style>
+</head>
+<body>
+  <h1 style="font-size:18px;margin-bottom:12px">🎁 喜加一助手</h1>
+
+  <div class="card">
+    <h2>Epic Games</h2>
+    <div class="row">
+      <span id="epic-status" class="badge bad">未授权</span>
+      <button id="epic-login-btn">开始授权</button>
+      <button id="epic-logout-btn" class="secondary">解除授权</button>
+    </div>
+    <div id="epic-login" style="display:none;margin-top:10px">
+      <p class="muted">1. 打开 <a id="epic-link" href="#" target="_blank">https://www.epicgames.com/activate</a></p>
+      <p class="muted">2. 登录后输入此码：</p>
+      <p class="code" id="epic-code"></p>
+      <p class="muted">3. 输入完成后本窗口会自动完成授权，请勿关闭…</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Steam</h2>
+    <div class="row">
+      <span id="steam-status" class="badge bad">未配置</span>
+      <span id="steam-expiry" class="muted"></span>
+    </div>
+    <p class="muted" style="margin:8px 0 4px">在浏览器登录 store.steampowered.com 后，F12 → Network → 任一请求 → 复制请求头里整段 Cookie 粘贴到下面：</p>
+    <textarea id="steam-cookie" placeholder="store_sessionid=...; steamLoginSecure=...; ..."></textarea>
+    <div class="row" style="margin-top:8px">
+      <button id="steam-save-btn">保存 Cookie</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>设置</h2>
+    <div class="row">
+      <label><input type="checkbox" id="sched-enabled" /> 每日自动领取</label>
+      <input type="time" id="sched-time" value="10:00" />
+      <label><input type="checkbox" id="autostart" /> 开机自启</label>
+      <button id="claim-btn">立即领取</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>运行日志</h2>
+    <div id="log"></div>
+  </div>
+
+  <div class="card">
+    <h2>已领取记录</h2>
+    <table id="history"></table>
+  </div>
+
+  <script src="ui.js"></script>
+</body>
+</html>
